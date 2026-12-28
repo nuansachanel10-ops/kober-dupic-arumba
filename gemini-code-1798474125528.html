@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kober Dupic Arumba - Belajar & Bermain dengan Gembira</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #FF7A59;
+      --secondary: #2EC4B6;
+      --accent: #FFBF00;
+      --dark: #2B2D42;
+      --light: #FFFBF5;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .logo-text {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      font-size: 1.3rem;
+      color: var(--primary);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .logo-text span {
+      color: var(--secondary);
+    }
+
+    .logo-sub {
+      display: block;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6B708A;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1100px;
+      margin: auto;
+      padding: 4rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #FFF0CC;
+      color: #9A6B00;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin-bottom: 1.8rem;
+      color: #4A4E69;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.6rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(255, 122, 89, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+      margin-left: 0.75rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      border: 1.5px solid #C9CEDB;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #2EC4B6, #48CAE4);
+      color: var(--white);
+      padding: 2.2rem 2rem;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(46, 196, 182, 0.25);
+    }
+
+    .hero-logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 1rem;
+      background: var(--white);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .npsn-pill {
+      display: inline-block;
+      margin-top: 0.85rem;
+      background: rgba(255,255,255,0.22);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Section */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: #5C607B;
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 1.8rem;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      border-top: 5px solid var(--accent);
+    }
+
+    .card:nth-child(2) { border-top-color: var(--secondary); }
+    .card:nth-child(3) { border-top-color: var(--primary); }
+
+    .card .icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    /* Visi Misi */
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.5rem;
+    }
+
+    .vm-card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 2rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+    .vm-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+      color: var(--primary);
+    }
+
+    .vm-card ul {
+      padding-left: 1.2rem;
+    }
+
+    .vm-card li {
+      margin-bottom: 0.55rem;
+    }
+
+    /* Jadwal Table */
+    .table-wrap {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #F0EDE6;
+    }
+
+    th {
+      background: #FFF5E6;
+      color: var(--dark);
+    }
+
+    /* Alur PPDB */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .step-item {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 1.4rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      border-left: 5px solid var(--secondary);
+    }
+
+    .step-num {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--secondary);
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* PPDB & Profil */
+    .ppdb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .box {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+    .box-dark {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .box-dark p {
+      color: #D9DCE6;
+      margin-top: 0.6rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid #D8DCE6;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .form-actions .btn-primary {
+      flex: 1 1 200px;
+      text-align: center;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 1.2rem;
+    }
+
+    .info-list li {
+      margin-bottom: 0.8rem;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #6B708A;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .vm-grid, .ppdb-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        text-align: center;
+      }
+      .btn-secondary {
+        margin-left: 0;
+        margin-top: 0.75rem;
+      }
+      .grid-3, .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media print {
+      header, .hero, #program, #visi-misi, #jadwal, .steps-grid, .box-dark, .form-actions .btn-primary, footer {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .ppdb-grid {
+        grid-template-columns: 1fr;
+      }
+      .box {
+        box-shadow: none;
+        border: 1px solid #333;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable SVG Logo Definition -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <g id="logo-kober-arumba">
+        <circle cx="32" cy="32" r="29" fill="#FFF5E6" stroke="#2EC4B6" stroke-width="3"/>
+        <path d="M16 40 C19 25, 45 25, 48 40" fill="none" stroke="#FF7A59" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="32" cy="20" r="6" fill="#FFBF00"/>
+        <circle cx="23" cy="37" r="3.5" fill="#2EC4B6"/>
+        <circle cx="41" cy="37" r="3.5" fill="#2EC4B6"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header>
+    <nav>
+      <a href="#" class="logo">
+        <svg width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="Logo Kober Dupic Arumba">
+          <use href="#logo-kober-arumba"></use>
+        </svg>
+        <div class="logo-text">
+          Kober <span>Dupic Arumba</span>
+          <span class="logo-sub">NPSN 69796215</span>
+        </div>
+      </a>
+      <ul>
+        <li><a href="#visi-misi">Visi & Misi</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#jadwal">Jadwal</a></li>
+        <li><a href="#ppdb">PPDB & Profil</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="hero-badge">NPSN 69796215 • PPDB Terbuka</div>
+        <h1>Selamat Datang di <span>Kober Dupic Arumba</span></h1>
+        <p>Ruang bermain dan belajar yang hangat, aman, serta penuh keceriaan untuk menumbuhkan kemandirian dan kreativitas anak usia dini di Dukuhpicung, Luragung.</p>
+        <a href="#ppdb" class="btn btn-primary">Daftar Sekarang</a>
+        <a href="#program" class="btn btn-secondary">Lihat Program</a>
+      </div>
+      <div class="hero-card">
+        <div class="hero-logo-wrap">
+          <svg width="72" height="72" viewBox="0 0 64 64" role="img" aria-label="Logo Kober Dupic Arumba">
+            <use href="#logo-kober-arumba"></use>
+          </svg>
+        </div>
+        <h3>Kelompok Bermain</h3>
+        <p>Belajar sambil bermain dengan sentuhan seni, musik, dan pembiasaan karakter positif.</p>
+        <div class="npsn-pill">NPSN: 69796215</div>
+      </div>
+    </div>
+
+    <section id="visi-misi">
+      <div class="section-title">
+        <h2>Visi & Misi</h2>
+        <p>Arah pendidikan anak usia dini yang berkarakter dan ramah anak.</p>
+      </div>
+      <div class="vm-grid">
+        <div class="vm-card">
+          <h3>Visi</h3>
+          <p>Mewujudkan peserta didik usia dini yang ceria, berakhlak mulia, mandiri, dan kreatif melalui pembelajaran berbasis bermain.</p>
+        </div>
+        <div class="vm-card">
+          <h3>Misi</h3>
+          <ul>
+            <li>Menanamkan pembiasaan ibadah, doa harian, dan sopan santun sejak dini.</li>
+            <li>Menyediakan lingkungan belajar yang aman, nyaman, dan inklusif.</li>
+            <li>Mengembangkan motorik, bahasa, seni, serta sosial-emosional anak.</li>
+            <li>Menjalin kemitraan aktif dengan orang tua dan masyarakat sekitar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="section-title">
+        <h2>Program Unggulan Kami</h2>
+        <p>Mendukung tumbuh kembang anak secara menyeluruh sejak usia dini.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon">🎶</div>
+          <h3>Musik & Gerak</h3>
+          <p>Bernyanyi, tepuk irama, dan senam ceria untuk melatih koordinasi tubuh serta rasa percaya diri.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎨</div>
+          <h3>Seni & Sensorik</h3>
+          <p>Mewarnai, meronce, dan eksplorasi bahan alam untuk mengasah motorik halus serta imajinasi.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌱</div>
+          <h3>Akhlak & Kemandirian</h3>
+          <p>Doa harian, berbagi dengan teman, sopan santun, dan membiasakan merapikan perlengkapan sendiri.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="jadwal">
+      <div class="section-title">
+        <h2>Jadwal Kegiatan Harian</h2>
+        <p>Disusun agar anak tetap nyaman, antusias, dan tidak mudah lelah.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Kegiatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>08.00 – 08.30</td>
+              <td>Penyambutan & bermain bebas terarah</td>
+            </tr>
+            <tr>
+              <td>08.30 – 09.00</td>
+              <td>Baris, doa pagi, bernyanyi & senam</td>
+            </tr>
+            <tr>
+              <td>09.00 – 09.45</td>
+              <td>Kegiatan inti (seni, sensorik, atau dongeng)</td>
+            </tr>
+            <tr>
+              <td>09.45 – 10.15</td>
+              <td>Makan bekal bersama & cuci tangan</td>
+            </tr>
+            <tr>
+              <td>10.15 – 10.45</td>
+              <td>Refleksi singkat, doa pulang & penjemputan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ppdb">
+      <div class="section-title">
+        <h2>Profil Sekolah & Pendaftaran</h2>
+        <p>Ikuti alur singkat di bawah ini, lalu kirim data awal ke WhatsApp atau cetak formulir.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">Langkah 1</div>
+          <h3>Isi Formulir Awal</h3>
+          <p>Lengkapi nama anak, kelompok usia, dan nama orang tua/wali.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">Langkah 2</div>
+          <h3>Konfirmasi & Observasi</h3>
+          <p>Tim sekolah akan menghubungi untuk jadwal kunjungan singkat.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">Langkah 3</div>
+          <h3>Daftar Ulang</h3>
+          <p>Lengkapi berkas administrasi sesuai ketentuan sekolah.</p>
+        </div>
+      </div>
+
+      <div class="ppdb-grid">
+        <div class="box box-dark">
+          <h3>Kober Dupic Arumba</h3>
+          <p>Kami siap menyambut Ayah & Bunda untuk konsultasi atau kunjungan langsung ke sekolah.</p>
+          <ul class="info-list">
+            <li><strong>NPSN:</strong> 69796215</li>
+            <li><strong>Kepala Sekolah:</strong> Muslimah, S.Pd., M.M.Pd.</li>
+            <li><strong>Alamat:</strong> Blok Desa RT 02 RW 01, Desa Dukuhpicung, Kec. Luragung, Kab. Kuningan, Prov. Jawa Barat</li>
+            <li><strong>Hari Belajar:</strong> Senin – Jumat (08.00 – 11.00 WIB)</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <form id="ppdbForm">
+            <div class="form-group">
+              <label for="namaAnak">Nama Lengkap Anak</label>
+              <input type="text" id="namaAnak" required placeholder="Contoh: Raka Pratama" />
+            </div>
+            <div class="form-group">
+              <label for="usiaAnak">Kelompok / Usia</label>
+              <select id="usiaAnak">
+                <option value="Kelompok Bermain (2–3 Tahun)">Kelompok Bermain (2–3 Tahun)</option>
+                <option value="Kelompok Bermain (3–4 Tahun)">Kelompok Bermain (3–4 Tahun)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="namaOrtu">Nama Orang Tua / Wali</label>
+              <input type="text" id="namaOrtu" required placeholder="Contoh: Ibu Siti" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Kirim ke WhatsApp</button>
+              <button type="button" id="printFormBtn" class="btn btn-outline">Cetak Formulir</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Kober Dupic Arumba (NPSN 69796215) • Kepsek: Muslimah, S.Pd., M.M.Pd. • Blok Desa RT 02 RW 01, Desa Dukuhpicung, Kec. Luragung, Kab. Kuningan, Jawa Barat.
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "6281234567890";
+
+    document.getElementById("ppdbForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const namaAnak = document.getElementById("namaAnak").value.trim();
+      const usiaAnak = document.getElementById("usiaAnak").value;
+      const namaOrtu = document.getElementById("namaOrtu").value.trim();
+
+      const pesan = `Halo Kober Dupic Arumba (NPSN 69796215), saya ingin mendaftar / tanya info PPDB.%0A` +
+        `Nama Anak: ${encodeURIComponent(namaAnak)}%0A` +
+        `Kelompok/Usia: ${encodeURIComponent(usiaAnak)}%0A` +
+        `Orang Tua/Wali: ${encodeURIComponent(namaOrtu)}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${pesan}`, "_blank", "noopener");
+    });
+
+    document.getElementById("printFormBtn").addEventListener("click", function () {
+      window.print();
+    });
+  </script>
+
+</body>
+</html>
